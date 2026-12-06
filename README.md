@@ -1,6 +1,6 @@
-# Estudio Digital México — concept pour Agustín
+# Alcendra Digital by Securyti
 
-Maquette premium en espagnol mexicain. Identité **provisoire**, conçue pour présenter une activité de services digitaux au Mexique : développement web, migration WordPress vers Astro, SEO, e-commerce, applications, IA, CRM, marketing et infrastructure.
+Maquette premium en espagnol mexicain sous la marque **Alcendra Digital by Securyti**, validée par Olivier. Elle présente une activité de services digitaux au Mexique : développement web, migration WordPress vers Astro, SEO, e-commerce, applications, IA, CRM, marketing et infrastructure.
 
 ## Démarrer
 
@@ -44,6 +44,8 @@ La version statique est produite dans `dist/`. Le ZIP contient également un exp
 | Besoin | Fichier |
 | --- | --- |
 | Textes, contenu, structure, marque, métadonnées | `src/pages/index.astro` |
+| Nom et signature de marque | `src/config/brand.ts` |
+| Wordmark partagé entre l'en-tête et le footer | `src/components/Brand.astro` |
 | Palette, typographie et responsive | `src/styles/global.css` |
 | Interactions, concepts, brief et exemples SEO | `src/scripts/main.ts` |
 | Icônes vectorielles | `src/components/Icon.astro` |
@@ -52,7 +54,7 @@ La version statique est produite dans `dist/`. Le ZIP contient également un exp
 
 ## Passer du concept au site commercial
 
-1. Choisir la marque, le logo, le domaine et les coordonnées.
+1. Finaliser le logo, le domaine et les coordonnées pour Alcendra Digital by Securyti.
 2. Remplacer les concepts de portfolio par des réalisations validées et autorisées.
 3. Raccorder le brief à une destination réelle : CRM, API, Formspree ou autre service choisi. Ajouter les informations de confidentialité adaptées à cette collecte.
 4. Ajouter le numéro WhatsApp validé, sans inventer de contact.

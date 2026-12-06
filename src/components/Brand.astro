@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { brand } from '../config/brand';
+
+interface Props {
+  iconSize?: number;
+}
+
+const { iconSize = 31 } = Astro.props;
+const [firstLine, secondLine] = brand.name.split(' ');
+---
+<a class="wordmark" href="#" aria-label={`${brand.fullName}, inicio`}>
+  <span class="brand-symbol"><Icon name="spark" size={iconSize}/></span>
+  <span class="brand-lockup">
+    <span>{firstLine}<span class="wordmark-bottom">{secondLine}<span class="brand-dot">.</span></span></span>
+    <span class="brand-signature">{brand.signature}</span>
+  </span>
+</a>

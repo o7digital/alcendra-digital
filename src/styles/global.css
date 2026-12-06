@@ -20,3 +20,5 @@
 @media(max-width:960px){.desktop-nav{gap:15px}.desktop-nav a{font-size:12px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-card{padding:28px}.hero h1{font-size:60px}.hero-description{font-size:15px}.footer>div{max-width:none}}
 @media(max-width:760px){.hero h1{font-size:clamp(57px,10.8vw,82px)}.hero-description{font-size:16px}.hero-actions .button{font-size:14px}.service-card{padding:25px 20px}.service-card p{font-size:15px}.service-tags{font-size:12px}.project-info>span{font-size:11px}.footer small{font-size:11px}.footer>div>span{font-size:11px}}
 @media(max-width:420px){.hero h1{font-size:56px}.service-grid{grid-template-columns:1fr}.service-card{padding:28px}.service-card p{font-size:16px}}
+
+.brand-lockup{display:block}.brand-signature{display:block;margin-top:7px;font-size:10px;font-weight:600;line-height:1;letter-spacing:.07em;color:var(--muted)}
