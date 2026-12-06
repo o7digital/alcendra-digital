@@ -1,0 +1,207 @@
+---
+import Icon from './Icon.astro';
+
+const slides = [
+  {
+    label: 'Diseño web',
+    eyebrow: 'DISEÑO A MEDIDA. AMBICIÓN SIN LÍMITES.',
+    lines: ['Tu negocio.', 'En otro'],
+    accent: 'nivel.',
+    description: 'Una presencia que se siente de otro nivel. Creamos experiencias digitales a la altura de lo que imaginas.',
+    image: '/images/alcendra-hero-sculpture.webp',
+    alt: 'Escultura de cromo y naranja con la forma de una estrella, sobre un escenario negro',
+    width: 1672,
+    height: 941,
+    action: 'Hagamos algo extraordinario',
+    service: 'Desarrollo web',
+    link: '#posibilidades',
+    linkLabel: 'Explora las posibilidades',
+    caption: 'ESTRATEGIA + DISEÑO + TECNOLOGÍA',
+    theme: 'sculpture',
+  },
+  {
+    label: 'Migración Astro',
+    eyebrow: 'TU SIGUIENTE CAPÍTULO EMPIEZA AQUÍ.',
+    lines: ['Tu historia.', 'Un nuevo'],
+    accent: 'futuro.',
+    description: 'Tu WordPress tiene mucho que contar. Llevamos su contenido a una web con Astro: más ligera, más libre, más tuya.',
+    image: '/images/interior.jpg',
+    alt: 'Interior contemporáneo, con luz natural y una dirección arquitectónica cuidada',
+    width: 1400,
+    height: 934,
+    action: 'Quiero renovar mi WordPress',
+    service: 'Migración WordPress a Astro',
+    link: '#astro',
+    linkLabel: 'Descubre la diferencia',
+    caption: 'UNA NUEVA BASE. OTRA DIMENSIÓN.',
+    theme: 'architecture',
+  },
+  {
+    label: 'SEO & crecimiento',
+    eyebrow: 'QUE TE ENCUENTREN ES SOLO EL PRINCIPIO.',
+    lines: ['Que te vean.', 'Que te'],
+    accent: 'elijan.',
+    description: 'Conectamos tu negocio con las búsquedas que importan. SEO, contenido y una experiencia que invita a dar el siguiente paso.',
+    image: '/images/ocean.jpg',
+    alt: 'Horizonte del océano y olas, una imagen abierta y serena para explorar nuevas posibilidades',
+    width: 1200,
+    height: 800,
+    action: 'Quiero que me encuentren',
+    service: 'SEO y posicionamiento',
+    link: '#seo',
+    linkLabel: 'Conoce nuestro enfoque SEO',
+    caption: 'MÉXICO. TU MERCADO. MÁS ALLÁ.',
+    theme: 'ocean',
+  },
+];
+---
+<section class="hero hero-slider" aria-label="Descubre Alcendra Digital" aria-roledescription="carrusel" data-hero-slider data-active-slide="0" data-playing="false" style="--hero-duration: 7000ms">
+  <div class="hero-slides">
+    {slides.map((slide, index) => {
+      const Heading = index === 0 ? 'h1' : 'h2';
+      return (
+        <div id={`hero-slide-${index + 1}`} class:list={['hero-slide', `hero-slide--${slide.theme}`, { 'is-active': index === 0 }]} role="group" aria-roledescription="diapositiva" aria-label={`${index + 1} de ${slides.length}: ${slide.label}`} aria-hidden={index !== 0 ? 'true' : 'false'} inert={index !== 0} data-hero-slide data-slide-label={slide.label}>
+          <div class="hero-media">
+            <img class="hero-slide-image" src={slide.image} alt={slide.alt} width={slide.width} height={slide.height} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'low'} decoding="async"/>
+          </div>
+          <div class="hero-slide-copy">
+            <p class="hero-slide-eyebrow"><span></span>{slide.eyebrow}</p>
+            <Heading class="hero-slide-title">{slide.lines.map(line => <span>{line}</span>)}<em>{slide.accent}</em></Heading>
+            <p class="hero-slide-description">{slide.description}</p>
+            <div class="hero-slide-actions">
+              <button class="button button-orange" data-brief data-service={slide.service}>{slide.action}<Icon name="arrow-right" size={21}/></button>
+              <a class="hero-slide-link" href={slide.link}>{slide.linkLabel}<Icon name="arrow-right" size={17}/></a>
+            </div>
+          </div>
+          <p class="hero-image-caption"><Icon name="spark" size={30}/><span>{slide.caption}</span></p>
+        </div>
+      );
+    })}
+  </div>
+  <div class="hero-footer" data-hero-controls hidden>
+    <div class="hero-pagination" role="group" aria-label="Elegir diapositiva">
+      {slides.map((slide, index) => (
+        <button class:list={['hero-pagination-button', { 'is-active': index === 0 }]} type="button" aria-label={`Mostrar diapositiva ${index + 1}: ${slide.label}`} aria-controls={`hero-slide-${index + 1}`} aria-current={index === 0 ? 'true' : undefined} data-hero-go={index}>
+          <span class="hero-pagination-progress" aria-hidden="true"></span>
+          <span class="hero-pagination-label"><span class="hero-pagination-number">{String(index + 1).padStart(2, '0')}</span>{slide.label}</span>
+        </button>
+      ))}
+    </div>
+    <div class="hero-tools">
+      <span class="hero-counter" aria-hidden="true"><span data-hero-current>01</span><span class="hero-counter-divider">/</span>03</span>
+      <button type="button" class="hero-control" data-hero-prev aria-label="Diapositiva anterior"><Icon name="arrow-left" size={20}/></button>
+      <button type="button" class="hero-control hero-rotation" data-hero-toggle aria-label="Reproducir carrusel"><span data-hero-pause-icon hidden><Icon name="pause" size={17}/></span><span data-hero-play-icon><Icon name="play" size={17}/></span></button>
+      <button type="button" class="hero-control" data-hero-next aria-label="Siguiente diapositiva"><Icon name="arrow-right" size={20}/></button>
+    </div>
+  </div>
+  <p class="hero-announcement" aria-live="polite" aria-atomic="true" data-hero-status></p>
+</section>
+
+<script src="../scripts/hero-slider.ts"></script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    height: min(920px, 100svh);
+    min-height: 780px;
+    overflow: hidden;
+    background: #101110;
+    color: #fff;
+    --hero-gutter: max(48px, calc((100vw - 1312px) / 2));
+  }
+  .hero-slides, .hero-slide, .hero-media { position: absolute; inset: 0; }
+  .hero-slide { display: flex; align-items: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .65s ease, visibility .65s; }
+  .hero-slide.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
+  .hero-media { overflow: hidden; z-index: -1; }
+  .hero-slide-image { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center; transform: scale(1.06); transition: transform 8s ease-out; }
+  .is-active .hero-slide-image { transform: scale(1); }
+  .hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0c0bf2 0%, #0b0c0be0 23%, #0b0c0b80 49%, #0b0c0b00 78%), linear-gradient(0deg, #0b0c0bf2 0%, transparent 28%, transparent 76%, #0b0c0b99 100%); }
+  .hero-slide--architecture .hero-media::after { background: linear-gradient(90deg, #141612e8 0%, #141612d9 25%, #14161270 60%, #14161222 100%), linear-gradient(0deg, #141612f2 0%, transparent 35%, transparent 70%, #141612aa 100%); }
+  .hero-slide--architecture .hero-slide-image { object-position: center 56%; }
+  .hero-slide--ocean .hero-media::after { background: linear-gradient(90deg, #0a1d23ed 0%, #0a1d23b3 35%, #0a1d2322 80%), linear-gradient(0deg, #0a171ef2 0%, transparent 45%, #0a171e77 100%); }
+  .hero-slide--ocean .hero-slide-image { object-position: center 58%; }
+  .hero-slide-copy { width: 100%; max-width: 1440px; margin: 0 auto; padding: 140px var(--hero-gutter) 164px; }
+  .is-active .hero-slide-copy { animation: hero-copy-enter .7s ease-out both; }
+  .hero-slide-eyebrow { display: flex; align-items: center; gap: 12px; color: #f3f2ece6; font-size: 10px; font-weight: 700; line-height: 1.5; letter-spacing: .16em; margin: 0 0 27px; }
+  .hero-slide-eyebrow > span { width: 22px; height: 1px; background: var(--orange); flex-shrink: 0; }
+  .hero-slide-title { margin: 0; max-width: 720px; font-size: clamp(80px, 7.6vw, 124px); font-weight: 600; line-height: .96; letter-spacing: -.065em; }
+  .hero-slide-title > span, .hero-slide-title > em { display: block; }
+  .hero-slide-title > em { color: var(--orange); font-size: 1.13em; line-height: .94; padding-bottom: .07em; }
+  .hero-slide-description { max-width: 385px; margin: 25px 0 0; font-size: 15px; line-height: 1.8; color: #e4e6dcd6; text-wrap: pretty; }
+  .hero-slide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 31px; }
+  .hero-slide-actions .button { padding: 18px 22px; border-radius: 2px; min-height: 57px; font-size: 12px; gap: 25px; }
+  .hero-slide-link { display: inline-flex; align-items: center; gap: 12px; color: #fff; font-size: 11px; font-weight: 600; padding: 13px 0; border-bottom: 1px solid #ffffff59; transition: color .2s, border-color .2s; }
+  .hero-slide-link:hover { color: var(--orange); border-color: var(--orange); }
+  .hero-image-caption { position: absolute; right: var(--hero-gutter); bottom: 181px; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; max-width: 220px; text-align: right; color: #fff; font-size: 8px; line-height: 1.7; letter-spacing: .18em; }
+  .hero-image-caption svg { color: var(--orange); }
+  .hero-footer { position: absolute; left: var(--hero-gutter); right: var(--hero-gutter); bottom: 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 55px; z-index: 3; }
+  .hero-pagination { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 27px; width: min(660px, 65%); }
+  .hero-pagination-button { position: relative; border: 0; background: none; padding: 16px 0 4px; min-height: 44px; color: #ffffff8c; text-align: left; transition: color .2s; }
+  .hero-pagination-button.is-active, .hero-pagination-button:hover { color: #fff; }
+  .hero-pagination-progress { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #ffffff30; overflow: hidden; }
+  .hero-pagination-progress::after { content: ''; display: block; height: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; }
+  .hero-pagination-button.is-active .hero-pagination-progress::after { animation: hero-progress var(--hero-duration) linear both; }
+  .hero[data-playing='false'] .hero-pagination-progress::after { animation-play-state: paused; }
+  .hero-pagination-label { display: flex; gap: 14px; align-items: baseline; font-size: 10px; font-weight: 600; line-height: 1.5; }
+  .hero-pagination-number { font-size: 9px; color: #ffffff66; font-variant-numeric: tabular-nums; }
+  .hero-tools { display: flex; gap: 10px; align-items: center; }
+  .hero-counter { color: #ffffff70; font-size: 10px; font-variant-numeric: tabular-nums; margin-right: 17px; display: flex; gap: 13px; }
+  .hero-counter [data-hero-current] { color: #fff; }
+  .hero-counter-divider { color: #ffffff36; }
+  .hero-control { display: inline-flex; justify-content: center; align-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #ffffff55; border-radius: 50%; color: #fff; background: transparent; transition: color .2s, background .2s, border-color .2s; }
+  .hero-control:hover { color: var(--ink); background: var(--orange); border-color: var(--orange); }
+  .hero-rotation { border-color: #ffffff30; }
+  .hero-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @keyframes hero-progress { to { transform: scaleX(1); } }
+  @keyframes hero-copy-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @media (min-width: 1700px) { .hero { --hero-gutter: max(64px, calc((100vw - 1440px) / 2)); } .hero-slide-copy { max-width: none; } }
+  @media (max-width: 1100px) {
+    .hero { --hero-gutter: 40px; min-height: 760px; }
+    .hero-slide-title { font-size: 92px; }
+    .hero-slide-actions { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .hero-slide-description { max-width: 360px; }
+    .hero-pagination { width: 65%; gap: 22px; }
+    .hero-pagination-label { font-size: 9px; gap: 9px; }
+    .hero-counter { display: none; }
+    .hero-footer { gap: 30px; }
+  }
+  @media (max-width: 760px) {
+    .hero { --hero-gutter: 24px; height: 100svh; min-height: 830px; max-height: 1000px; touch-action: pan-y; }
+    .hero-slide { align-items: flex-start; }
+    .hero-slide-copy { padding-top: 151px; padding-bottom: 175px; }
+    .hero-slide-title { font-size: clamp(66px, 13.5vw, 94px); line-height: .98; }
+    .hero-slide-title > em { font-size: 1.13em; }
+    .hero-slide-eyebrow { max-width: 320px; font-size: 8px; letter-spacing: .12em; gap: 9px; margin-bottom: 29px; }
+    .hero-slide-description { max-width: 310px; font-size: 14px; line-height: 1.8; margin-top: 23px; }
+    .hero-slide-actions { margin-top: 26px; gap: 11px; }
+    .hero-slide-actions .button { font-size: 11px; padding: 17px 19px; min-height: 55px; gap: 23px; }
+    .hero-slide-link { font-size: 11px; }
+    .hero-slide-image { object-position: 70% center; }
+    .hero-media::after { background: linear-gradient(90deg, #0b0c0bf2 0%, #0b0c0ba3 50%, #0b0c0b33 100%), linear-gradient(0deg, #0b0c0bf2 0%, #0b0c0b22 30%, #0b0c0b66 70%, #0b0c0bf2 100%); }
+    .hero-slide--architecture .hero-slide-image { object-position: 62% center; }
+    .hero-slide--architecture .hero-media::after { background: linear-gradient(90deg, #141612ed 0%, #141612b3 70%, #14161266 100%), linear-gradient(0deg, #141612f2 0%, transparent 40%, #14161277 100%); }
+    .hero-slide--ocean .hero-media::after { background: linear-gradient(90deg, #0a1d23eb 0%, #0a1d2377 100%), linear-gradient(0deg, #0a171ef2 0%, transparent 40%, #0a171e77 100%); }
+    .hero-image-caption { bottom: 142px; gap: 10px; font-size: 7px; max-width: 190px; }
+    .hero-image-caption svg { width: 26px; height: 26px; }
+    .hero-footer { bottom: 28px; flex-direction: column-reverse; gap: 24px; align-items: stretch; }
+    .hero-pagination { width: 100%; gap: 18px; }
+    .hero-pagination-label { font-size: 8px; gap: 7px; }
+    .hero-pagination-number { font-size: 8px; }
+    .hero-tools { align-self: flex-start; gap: 10px; }
+    .hero-control { width: 44px; height: 44px; }
+    .hero-counter { display: flex; order: 4; margin: 0 0 0 5px; }
+  }
+  @media (max-width: 360px) {
+    .hero { --hero-gutter: 21px; min-height: 850px; }
+    .hero-slide-title { font-size: 61px; }
+    .hero-slide-description { font-size: 13px; }
+    .hero-slide-actions .button { font-size: 10px; padding-inline: 16px; gap: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide, .hero-slide-image { transition: none; }
+    .hero-slide-image { transform: none; }
+    .is-active .hero-slide-copy, .hero-pagination-button.is-active .hero-pagination-progress::after { animation: none; }
+    .hero-pagination-button.is-active .hero-pagination-progress::after { transform: scaleX(1); }
+  }
+</style>

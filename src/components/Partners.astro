@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { partners } from '../data/partners';
+---
+<section class="partners section-space" id="partners" aria-labelledby="partners-title">
+  <div class="section-wrap">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">NUESTROS PARTNERS</p>
+        <h2 id="partners-title">Conectados para<br/><em>llegar más lejos.</em></h2>
+      </div>
+      <p>Consultoría, tecnología y operación. Tres aliados para dar forma a tu siguiente etapa digital.</p>
+    </div>
+    <div class="partner-grid">
+      {partners.map((partner, index) => (
+        <a class="partner" href={partner.url} target="_blank" rel="noopener noreferrer" aria-label={`Visitar ${partner.name} (se abre en una pestaña nueva)`}>
+          <div class="partner-heading"><span>{partner.label}</span><Icon name="arrow-right" size={22}/></div>
+          <h3 class="partner-wordmark"><span>{partner.wordmark}</span><small>{partner.detail}</small></h3>
+          <p>{partner.description}</p>
+          <div class="partner-footer"><span>{partner.domain}</span><span aria-hidden="true">0{index + 1}</span></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .partners { background: #eaece5; border-top: 1px solid #d9ddd1; border-bottom: 1px solid #d9ddd1; }
+  .partners .eyebrow { color: #a45b0a; }
+  .partners h2 em { color: #7a826f; }
+  .partner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 35px; }
+  .partner { display: flex; flex-direction: column; padding: 26px 0 0; border-top: 1px solid #bfc6b4; }
+  .partner-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; color: #626c57; font-size: 8px; line-height: 1.6; font-weight: 700; letter-spacing: .12em; }
+  .partner-heading svg { color: var(--ink); transform: rotate(-45deg); transition: transform .25s, color .25s; }
+  .partner:hover .partner-heading svg { transform: rotate(0); color: #af5b00; }
+  .partner-wordmark { margin: 40px 0 25px; font-size: clamp(29px, 3vw, 43px); letter-spacing: -.06em; font-weight: 800; line-height: 1.05; }
+  .partner-wordmark > span { display: block; }
+  .partner-wordmark small { display: block; color: #64704f; font-size: 15px; font-weight: 600; letter-spacing: -.02em; line-height: 1.5; margin-top: 8px; }
+  .partner > p { max-width: 325px; font-size: 13px; line-height: 1.85; margin-bottom: 31px; }
+  .partner-footer { margin-top: auto; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding-top: 19px; border-top: 1px solid #d3d8c9; font-size: 10px; font-weight: 600; }
+  .partner-footer > span:last-child { color: #7d8770; font-size: 9px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 960px) {
+    .partner-grid { gap: 25px; }
+    .partner-wordmark { font-size: 30px; }
+    .partner > p { font-size: 12px; }
+    .partner-footer { font-size: 9px; }
+    .partner-heading { font-size: 7px; }
+  }
+  @media (max-width: 760px) {
+    .partner-grid { grid-template-columns: 1fr; gap: 36px; }
+    .partner { padding-top: 22px; }
+    .partner-wordmark { margin: 26px 0 18px; font-size: 39px; }
+    .partner-heading { font-size: 9px; }
+    .partner > p { font-size: 14px; max-width: 470px; margin-bottom: 23px; }
+    .partner-footer { font-size: 11px; }
+  }
+</style>

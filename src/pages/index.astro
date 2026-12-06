@@ -1,16 +1,12 @@
 ---
 import Icon from '../components/Icon.astro';
 import Brand from '../components/Brand.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import Partners from '../components/Partners.astro';
+import { services } from '../data/services';
 import { brand } from '../config/brand';
 import '../styles/global.css';
-const services = [
- { icon: 'code', title: 'Desarrollo web', text: 'Una presencia que se siente de otro nivel. Diseño a medida, Astro y experiencias que convierten.', tags: 'Sitios corporativos · Landing pages · Rediseño', value: 'Desarrollo web' },
- { icon: 'search', title: 'SEO & posicionamiento', text: 'Que te encuentren cuando importa. Estrategia orgánica para competir en las búsquedas de tu mercado.', tags: 'SEO local · SEO técnico · Contenido multilingüe', value: 'SEO y posicionamiento' },
- { icon: 'bag', title: 'E-commerce', text: 'De la primera visita a la siguiente compra. Tiendas que conectan catálogo, pagos y operación.', tags: 'Tiendas online · Pagos · Panel de administración', value: 'E-commerce' },
- { icon: 'app', title: 'Apps & plataformas', text: 'Tu idea, convertida en una herramienta real. Aplicaciones web y móviles para clientes y equipos.', tags: 'Reservas · Portales · Apps móviles', value: 'Aplicación o plataforma' },
- { icon: 'ai', title: 'Inteligencia artificial', text: 'Atiende mejor y recupera tiempo. Asistentes que responden, orientan y acompañan a tus clientes.', tags: 'Asistentes IA · Atención · Automatización', value: 'Inteligencia artificial' },
- { icon: 'connect', title: 'Tu operación, conectada', text: 'Marketing, CRM e infraestructura trabajando juntos. Una sola visión de todo tu ecosistema digital.', tags: 'CRM · Google Ads · Redes · Hosting & correo', value: 'CRM, marketing e infraestructura' }
-];
+import '../styles/refresh.css';
 const faqs = [
  ['¿Puedo conservar mi dominio y mi contenido?', 'Sí. La migración parte de una revisión del sitio actual: páginas, contenidos, archivos y direcciones. Conservamos lo que funciona y planificamos las redirecciones necesarias para acompañar el cambio.'],
  ['¿Voy a poder editar mi sitio?', 'Sí. Podemos conectar un administrador de contenidos para que tu equipo actualice textos, imágenes, artículos o productos. La solución se define según lo que necesitas gestionar.'],
@@ -33,45 +29,25 @@ const faqs = [
   <meta property="og:type" content="website"/>
   <title>{brand.fullName} — Web, Astro & SEO en México</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-  <link rel="preload" as="image" href="/images/interior.jpg"/>
+  <link rel="preload" as="image" href="/images/alcendra-hero-sculpture.webp" fetchpriority="high"/>
  </head>
  <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <div class="announcement"><span>Diseño que se siente. Tecnología que se nota.</span><span class="concept-label">{brand.fullName}</span></div>
   <header class="header">
    <Brand/>
-   <nav class="desktop-nav" aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#astro">Migración Astro</a><a href="#seo">SEO</a><a href="#enfoque">Nuestro enfoque</a></nav>
+   <nav class="desktop-nav" aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#astro">Migración Astro</a><a href="#seo">SEO</a><a href="#partners">Partners</a><a href="#enfoque">Nuestro enfoque</a></nav>
    <button class="button button-dark header-cta" data-brief>Hablemos de tu proyecto</button>
    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav"><Icon name="menu"/></button>
   </header>
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil" hidden><a href="#servicios">Servicios</a><a href="#astro">Migración Astro</a><a href="#seo">SEO</a><a href="#enfoque">Nuestro enfoque</a><button class="button button-orange" data-brief>Hablemos de tu proyecto</button></nav>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil" hidden><a href="#servicios">Servicios</a><a href="#astro">Migración Astro</a><a href="#seo">SEO</a><a href="#partners">Partners</a><a href="#enfoque">Nuestro enfoque</a><button class="button button-orange" data-brief>Hablemos de tu proyecto</button></nav>
   <main id="contenido">
-   <section class="hero section-wrap">
-    <div class="hero-copy">
-     <p class="eyebrow"><span class="tiny-star"><Icon name="spark" size={21}/></span> {brand.fullName}</p>
-     <h1>Tu próximo<br/>cliente te está<br/><em>buscando.</em></h1>
-     <p class="hero-description">Hagamos que te encuentre.<br/>Creamos sitios extraordinarios, migramos WordPress a Astro y posicionamos tu negocio en Google.</p>
-     <div class="hero-actions"><button class="button button-orange" data-brief>Quiero llevar mi negocio más lejos</button><a class="text-link" href="#astro"><span class="play-circle"><Icon name="play" size={13}/></span>Descubre la diferencia</a></div>
-     <div class="hero-note"><span class="mini-line"></span>ESTRATEGIA. DISEÑO. DESARROLLO. RESULTADOS.</div>
-    </div>
-    <div class="hero-art" aria-label="Concepto visual de un sitio de arquitectura desarrollado con Astro">
-     <div class="art-grid" aria-hidden="true"></div><span class="art-large-type" aria-hidden="true">a*</span>
-     <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
-     <div class="hero-art-top"><span>UNA MEJOR WEB EMPIEZA AQUÍ.</span><Icon name="spark" size={32}/></div>
-     <div class="browser-mockup">
-      <div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-address"><Icon name="shield" size={11}/>tupróximositio.mx</span><Icon name="plus" size={13}/></div>
-      <div class="mock-web"><img src="/images/interior.jpg" width="1400" height="934" alt="Interior contemporáneo con luz natural y mobiliario de diseño" fetchpriority="high"/><div class="mock-shade"></div><div class="mock-header"><span>CASA<span class="mock-brand-small">ESTUDIO</span></span><span>Arquitectura & interiores</span><span class="mock-menu">☰</span></div><div class="mock-copy"><span>ESPACIOS CON INTENCIÓN</span><p>La forma de<br/><i>vivir distinto.</i></p><span class="mock-pill">Explorar los espacios</span></div><div class="mock-bottom"><span>CIUDAD DE MÉXICO</span><span>EST. 2026</span></div></div>
-     </div>
-     <div class="floating-search"><span class="google-g">G</span><span>tu negocio, en el lugar correcto</span><Icon name="search" size={18}/></div>
-     <div class="astro-badge"><span class="astro-a">A</span><div>Construido con Astro<small>Ligero por naturaleza.</small></div><Icon name="bolt" size={19}/></div>
-     <div class="hero-art-bottom"><span>DISEÑO A MEDIDA / ALTO RENDIMIENTO</span><span class="art-caption">Concepto visual</span></div>
-    </div>
-   </section>
+   <HeroSlider/>
    <div class="capability-strip"><span>BUEN DISEÑO.<br/><strong>MEJOR NEGOCIO.</strong></span><span>Web a medida</span><i><Icon name="spark" size={24}/></i><span>WordPress a Astro</span><i><Icon name="spark" size={24}/></i><span>SEO en Google</span><i><Icon name="spark" size={24}/></i><span>IA & automatización</span></div>
    <section id="servicios" class="services section-wrap section-space">
-    <div class="section-heading"><div><p class="eyebrow">TODO CONECTADO. TODO CON SENTIDO.</p><h2>Una visión completa.<br/><span class="muted">Un solo equipo.</span></h2></div><p>Desde el primer clic hasta la operación de tu negocio. Diseñamos el ecosistema digital que necesitas para crecer.</p></div>
-    <div class="service-grid">{services.map(s=><button class="service-card" data-brief data-service={s.value}><div class="service-card-top"><Icon name={s.icon} size={29}/><span class="service-plus"><Icon name="plus" size={19}/></span></div><h3>{s.title}</h3><p>{s.text}</p><span class="service-tags">{s.tags}</span></button>)}</div>
+    <div class="section-heading"><div><p class="eyebrow">TODO CONECTADO. TODO CON SENTIDO.</p><h2>Una visión completa.<br/><span class="muted">Un solo equipo.</span></h2></div><p>De tu identidad a tu operación. Diseño, desarrollo, SEO, inteligencia artificial y herramientas de negocio, conectados en una misma visión.</p></div>
+    <div class="service-grid">{services.map((s, index)=><button class="service-card" data-brief data-service={s.value}><span class="service-number">{String(index + 1).padStart(2, "0")}</span><div class="service-body"><h3>{s.title}</h3><p>{s.text}</p><span class="service-tags">{s.tags}</span></div><span class="service-plus"><Icon name="arrow-right" size={21}/></span></button>)}</div>
    </section>
+   <Partners/>
    <section id="astro" class="migration section-space">
     <div class="section-wrap migration-layout">
      <div class="migration-copy"><p class="eyebrow orange">EL SIGUIENTE CAPÍTULO DE TU WEB</p><h2>Tu WordPress<br/>tiene historia.<br/><span class="orange">Démosle futuro.</span></h2><p>Transformamos tu sitio en una experiencia moderna con Astro. Menos carga innecesaria, diseño a medida y una base técnica preparada para tu estrategia SEO.</p><div class="migration-benefits"><span><Icon name="check" size={18}/>Plan de migración y redirecciones</span><span><Icon name="check" size={18}/>Contenido y dominio de tu negocio</span><span><Icon name="check" size={18}/>Administrador de contenidos opcional</span></div><button class="button button-orange" data-brief data-service="Migración WordPress a Astro">Quiero renovar mi WordPress</button></div>
