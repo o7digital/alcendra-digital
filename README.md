@@ -25,7 +25,7 @@ La version statique est produite dans `dist/`. Le ZIP contient également un exp
 - Noir graphite, blanc cassé neutre et orange électrique `#ff8a00`.
 - Typographie Manrope hébergée localement et serif éditoriale.
 - Hero plein écran avec trois directions visuelles, transitions en fondu, navigation au clavier et au toucher, pause et préférence de mouvement réduit.
-- Visuel de marque orange et chrome, services en lignes éditoriales et présentation asymétrique des concepts.
+- Visuel de développement en studio, services en lignes éditoriales et présentation asymétrique des concepts.
 - Aucun logo client, témoignage, classement ou chiffre de performance inventé.
 - Les univers CASA / ESTUDIO, FORMA et MAREA sont des concepts illustratifs, pas des références clients.
 
@@ -92,7 +92,7 @@ Les dossiers générés (`dist/`, `.astro/`, `.vercel/`, `node_modules/`) et les
 ## Assets
 
 - Images éditoriales locales : Unsplash (`photo-1600210492486-724fe5c67fb0`, intérieur ; `photo-1518837695005-2083093ee35b`, océan).
-- Visuel de marque du hero : créé avec l'outil intégré imagegen, puis optimisé en WebP. Fichier : `public/images/alcendra-hero-sculpture.webp`. Direction artistique et prompt dans [docs/hero-art-direction.md](docs/hero-art-direction.md).
+- Visuel de développement du hero : créé avec l'outil intégré imagegen, puis optimisé en WebP. Fichier : `public/images/alcendra-hero-development.webp`. Direction artistique et prompt dans [docs/hero-art-direction.md](docs/hero-art-direction.md).
 - Police Manrope : Google Fonts, SIL Open Font License ; licence dans `public/fonts/OFL.txt`.
 - Icônes et objets graphiques : SVG/CSS créés pour ce concept.
 - Aucun chargement de police, image ou script tiers n'est nécessaire pour afficher la version exportée.
